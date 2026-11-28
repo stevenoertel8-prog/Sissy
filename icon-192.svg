@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#211725"/>
+<path d="M256 120c-55-76-145-45-145 34 0 63 81 110 145 166 64-56 145-103 145-166 0-79-90-110-145-34z" fill="#f08ac5"/>
+<path d="M256 120c-55-76-145-45-145 34 0 63 81 110 145 166 64-56 145-103 145-166 0-79-90-110-145-34z" fill="none" stroke="#ffb8df" stroke-width="12"/>
+<text x="256" y="405" font-family="Arial,sans-serif" font-size="68" font-weight="bold" text-anchor="middle" fill="#fff3fa">SA</text>
+</svg>

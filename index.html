@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160f19">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<title>SISSY ACADEMY</title>
+<style>
+:root{--bg:#160f19;--panel:#241827;--panel2:#302035;--pink:#f08ac5;--pink2:#ffb8df;--text:#fff3fa;--muted:#c9b5c7;--line:#513a52;--green:#91dfb0;--gold:#ffd77c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#42233f 0,#160f19 48%);color:var(--text);font:15px "Segoe UI",Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--pink);color:#271326;font-weight:700}button.secondary{background:#463349;color:var(--text);border:1px solid var(--line)}button.danger{background:#6c334b;color:white}button:disabled{opacity:.35;cursor:not-allowed}
+.wrap{max-width:1100px;margin:auto;padding:24px}.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand h1{margin:0;color:var(--pink2);letter-spacing:2px;font-size:clamp(23px,4vw,34px)}.tag{color:var(--muted);font-size:12px;letter-spacing:1.5px}
+.grid{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}.panel{background:linear-gradient(145deg,#2c1e30,#211725);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 30px #0004}
+h2{font-size:19px;margin:0 0 14px}h3{margin:0 0 6px;font-size:16px}.muted{color:var(--muted)}.big{font-size:28px;font-weight:800;color:var(--pink2)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.bar{height:10px;border-radius:20px;background:#120d14;overflow:hidden;margin:10px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#d65ba6,#ffb8df);width:0}
+.task{padding:14px;border:1px solid var(--line);border-radius:14px;margin:10px 0;background:#ffffff06}.task.done{border-color:#477d60;background:#18332666}.task.skip{opacity:.6}.task p{margin:6px 0 12px;color:var(--muted);line-height:1.45}.task small{color:var(--pink2)}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{padding:8px 11px;font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:13px}.stat b{display:block;font-size:23px;color:var(--pink2)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}.hidden{display:none!important}.login{max-width:420px;margin:12vh auto;padding:28px}.login input{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#130e16;color:white;margin:10px 0}.notice{font-size:12px;color:var(--muted);line-height:1.5}.pill{font-size:11px;border:1px solid var(--line);padding:4px 8px;border-radius:99px;color:var(--pink2)}
+footer{color:var(--muted);font-size:12px;margin:20px 2px;line-height:1.5}
+@media(max-width:760px){
+      .grid{grid-template-columns:1fr}.wrap{padding:12px;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+      .brand{align-items:flex-start;flex-direction:row}.brand h1{font-size:23px}
+      .panel{padding:15px;border-radius:16px}
+      nav{position:sticky;top:0;z-index:5;background:#160f19;padding:8px 0}
+      nav button{flex:1;padding:12px 8px;font-size:13px}
+      .task{padding:13px}.actions button{flex:1;min-height:42px}
+      .row{flex-wrap:wrap}
+      input,button{font-size:16px}
+    }
+</style>
+</head>
+<body>
+<section id="login" class="panel login">
+ <div class="tag">DEIN PERSÖNLICHES TRAINING</div><h1 style="color:var(--pink2);letter-spacing:2px">SISSY ACADEMY</h1>
+ <h2 id="loginTitle">PIN eingeben</h2>
+ <input id="pin" type="password" inputmode="numeric" maxlength="12" placeholder="Persönlicher PIN">
+ <button id="loginBtn" style="width:100%">App öffnen</button>
+ <p id="loginMsg" class="notice"></p>
+ <p class="notice">Beim ersten Start legst du deinen PIN fest. Die App speichert Daten nur in diesem Browserprofil auf diesem PC.</p>
+</section>
+<main id="app" class="wrap hidden">
+ <header class="brand"><div><div class="tag">DEIN TRAINING. DEIN FORTSCHRITT.</div><h1>🎀 SISSY ACADEMY</h1></div><div class="row"><span class="pill">OFFLINE-MODUS</span><button class="secondary" id="lockBtn">Sperren</button></div></header>
+ <nav><button data-tab="today">Tagestraining</button><button class="secondary" data-tab="progress">Fortschritt</button><button class="secondary" data-tab="settings">Einstellungen</button></nav>
+ <section id="today">
+  <div class="grid">
+   <div class="panel"><div class="row"><h2>Dein Tagesbefehl</h2><span class="pill" id="date"></span></div>
+    <p class="muted">Konzentriere dich auf die nächste Aufgabe. Arbeite sauber, sicher und in deinem eigenen Tempo.</p>
+    <div id="tasks"></div>
+    <div class="row" style="margin-top:16px"><span class="muted" id="taskCount">0 von 0 erledigt</span><button class="secondary" id="newDayBtn">Tagesplan neu würfeln</button></div>
+   </div>
+   <aside class="panel"><h2>Trainingsprofil</h2><div class="big" id="levelName">Newcomer</div><div class="muted" id="xpText">0 XP</div><div class="bar"><span id="xpBar"></span></div><div class="statgrid">
+    <div class="stat"><b id="streak">0</b><span class="muted">Tage in Folge*</span></div><div class="stat"><b id="doneTotal">0</b><span class="muted">Erledigt gesamt</span></div>
+    <div class="stat"><b id="todayXP">0</b><span class="muted">XP heute</span></div><div class="stat"><b id="rate">0%</b><span class="muted">Tagesquote</span></div>
+   </div><p class="notice">*Die Serie zählt Tage mit mindestens einer erledigten Aufgabe.</p></aside>
+  </div>
+ </section>
+ <section id="progress" class="hidden"><div class="panel"><h2>Dein Fortschritt</h2><div class="statgrid"><div class="stat"><b id="pXP">0</b><span class="muted">Gesamt-XP</span></div><div class="stat"><b id="pDone">0</b><span class="muted">Erledigte Aufgaben</span></div><div class="stat"><b id="pDays">0</b><span class="muted">Aktive Trainingstage</span></div><div class="stat"><b id="pSkipped">0</b><span class="muted">Übersprungen</span></div></div><h3 style="margin-top:20px">Letzte Trainingstage</h3><div id="history" class="muted"></div></div></section>
+ <section id="settings" class="hidden"><div class="panel"><h2>Persönliche Einstellungen</h2><p class="muted">Wähle die tägliche Trainingsmenge. Ein neuer Plan ersetzt den heutigen Plan nur nach deiner Bestätigung.</p><label for="count">Aufgaben pro Tag</label><p><input id="count" type="range" min="5" max="8" value="6"><b id="countVal">6</b></p><button id="saveCount">Speichern</button><hr style="border-color:var(--line);margin:22px 0"><h3>PIN ändern</h3><input id="oldPin" type="password" placeholder="Aktueller PIN"><input id="newPin" type="password" placeholder="Neuer PIN (4–12 Ziffern)"><button id="changePin">PIN ändern</button><p class="notice" id="pinMsg"></p><hr style="border-color:var(--line);margin:22px 0"><button class="danger" id="reset">Alle lokalen Daten löschen</button><p class="notice">Wichtig: Der PIN ist ein einfacher Zugriffsschutz, keine Verschlüsselung. Wer Zugriff auf dein Windows-Benutzerkonto und Browserprofil hat, kann möglicherweise lokale Daten auslesen. Nutze zusätzlich eine Windows-Kontosperre.</p></div></section>
+ <footer>Alle Aufgaben sind freiwillig. Du kannst jederzeit pausieren oder überspringen. Keine Aufgabe verlangt Schmerzen, gefährliche Übungen, finanzielle Ausgaben oder das Teilen intimer Bilder. Daten bleiben lokal in deinem Browserprofil.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='sissyAcademyV1';
+const catalog=[
+['Outfit & Styling','Stelle ein vollständiges rosa-weißes Outfit zusammen. Achte darauf, dass alles bequem sitzt.',10],
+['Outfit & Styling','Kombiniere eine Strumpfhose mit einem Rock oder einem langen Oberteil. Prüfe Sitz und Bewegungsfreiheit.',15],
+['Outfit & Styling','Lege drei Outfit-Kombinationen für kommende Tage bereit.',20],
+['Outfit & Styling','Ordne deine Strumpfhosen und Accessoires ordentlich ein.',10],
+['Pflege & Styling','Nimm dir zehn Minuten für eine entspannte Hautpflege-Routine.',10],
+['Pflege & Styling','Kämme und style deine Haare so, wie es dir gefällt.',10],
+['Pflege & Styling','Probiere einen dezenten Look mit Lippenpflege oder etwas Make-up aus.',15],
+['Pflege & Styling','Richte deinen persönlichen Pflegeplatz auf und räume ihn anschließend auf.',10],
+['Haltung & Bewegung','Übe fünf Minuten aufrechte Haltung und entspanntes Gehen – ohne Schuhe oder auf sicherem, ebenem Boden.',15],
+['Haltung & Bewegung','Mache eine kurze, angenehme Dehnpause. Stoppe bei Schmerzen oder Schwindel.',10],
+['Haltung & Bewegung','Übe – falls du möchtest – wenige Schritte in stabilen Schuhen auf ebenem, rutschfestem Boden.',20],
+['Gaming & Alltag','Spiele 30 Minuten in deinem ausgewählten Wohlfühl-Outfit.',15],
+['Gaming & Alltag','Mache deinen Gaming-Platz ordentlich und richte eine gemütliche Beleuchtung ein.',10],
+['Gaming & Alltag','Plane eine kleine Self-care-Pause zwischen zwei Gaming-Runden ein.',10],
+['Selbstvertrauen','Notiere drei Dinge, die dir an deinem heutigen Look gefallen.',15],
+['Selbstvertrauen','Wähle selbst eine kleine Challenge, die dir Freude macht, und setze sie um.',20],
+['Organisation','Plane deine Outfits und Pflegeaufgaben für morgen.',10]
+];
+let data=null, todayKey=new Date().toLocaleDateString('en-CA');
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16)}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function fresh(){return {pinHash:null,count:6,xp:0,days:{},created:new Date().toISOString()}}
+function day(){if(!data.days[todayKey]){let pool=[...catalog].sort(()=>Math.random()-.5).slice(0,data.count);data.days[todayKey]={tasks:pool.map((t,i)=>({id:i,cat:t[0],name:t[1],xp:t[2],status:'open'})),created:new Date().toISOString()};save()}return data.days[todayKey]}
+function level(xp){let levels=['Newcomer','Beginner','Pretty Girl','Disciplined','Pink Princess','Academy Elite'];let n=Math.min(5,Math.floor(xp/150));return {name:levels[n],cur:xp-n*150,next:(n+1)*150}}
+function render(){
+ let d=day(),done=d.tasks.filter(t=>t.status==='done').length,skip=d.tasks.filter(t=>t.status==='skip').length,earned=d.tasks.filter(t=>t.status==='done').reduce((a,t)=>a+t.xp,0),lv=level(data.xp);
+ $('date').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long'});
+ $('tasks').innerHTML=d.tasks.map((t,i)=>`<article class="task ${t.status==='done'?'done':t.status==='skip'?'skip':''}"><div class="row"><small>${t.cat.toUpperCase()} · ${t.xp} XP</small><span class="pill">${t.status==='done'?'ERLEDIGT':t.status==='skip'?'ÜBERSPRUNGEN':'OFFEN'}</span></div><h3>${i+1}. ${t.name}</h3><div class="actions">${t.status==='open'?`<button onclick="mark(${i},'done')">Erledigt</button><button class="secondary" onclick="mark(${i},'skip')">Überspringen</button>`:`<button class="secondary" onclick="mark(${i},'open')">Zurücksetzen</button>`}</div></article>`).join('');
+ $('taskCount').textContent=`${done} von ${d.tasks.length} erledigt · ${skip} übersprungen`;
+ $('levelName').textContent=lv.name;$('xpText').textContent=`${data.xp} XP gesamt · ${lv.cur}/${150} bis zum nächsten Level`;$('xpBar').style.width=(lv.cur/150*100)+'%';
+ $('doneTotal').textContent=Object.values(data.days).flatMap(x=>x.tasks).filter(t=>t.status==='done').length;
+ $('todayXP').textContent=earned;$('rate').textContent=Math.round(done/d.tasks.length*100)+'%';
+ let dates=Object.keys(data.days).sort(),active=dates.filter(k=>data.days[k].tasks.some(t=>t.status==='done')).length;
+ $('streak').textContent=active;$('pXP').textContent=data.xp;$('pDone').textContent=$('doneTotal').textContent;$('pDays').textContent=active;$('pSkipped').textContent=Object.values(data.days).flatMap(x=>x.tasks).filter(t=>t.status==='skip').length;
+ $('history').innerHTML=dates.slice(-7).reverse().map(k=>{let x=data.days[k],a=x.tasks.filter(t=>t.status==='done').length;return `<p>${k}: ${a}/${x.tasks.length} erledigt</p>`}).join('')||'Noch keine Trainingstage.';
+}
+window.mark=(i,status)=>{let t=day().tasks[i];if(t.status==='done')data.xp-=t.xp;if(status==='done'&&t.status!=='done')data.xp+=t.xp;t.status=status;save();render()};
+function show(tab){['today','progress','settings'].forEach(x=>$(x).classList.toggle('hidden',x!==tab));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('secondary',b.dataset.tab!==tab));if(tab==='settings'){$('count').value=data.count;$('countVal').textContent=data.count}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+$('count').oninput=()=> $('countVal').textContent=$('count').value;
+$('saveCount').onclick=()=>{data.count=+$('count').value;save();$('pinMsg').textContent='Einstellung gespeichert. Der neue Umfang gilt ab dem nächsten Tagesplan.'};
+$('newDayBtn').onclick=()=>{if(!confirm('Den heutigen Plan wirklich neu würfeln? Der bisherige Tagesfortschritt geht verloren.'))return;let d=day();d.tasks.forEach(t=>{if(t.status==='done')data.xp-=t.xp});delete data.days[todayKey];day();save();render()};
+$('changePin').onclick=()=>{if(hash($('oldPin').value)!==data.pinHash){$('pinMsg').textContent='Der aktuelle PIN stimmt nicht.';return}let p=$('newPin').value;if(!/^\d{4,12}$/.test(p)){$('pinMsg').textContent='Bitte 4 bis 12 Ziffern eingeben.';return}data.pinHash=hash(p);save();$('pinMsg').textContent='PIN geändert.';$('oldPin').value='';$('newPin').value=''};
+$('reset').onclick=()=>{if(confirm('Wirklich alle Aufgaben, Punkte und den PIN löschen?')){localStorage.removeItem(KEY);location.reload()}};
+$('lockBtn').onclick=()=>{ $('app').classList.add('hidden');$('login').classList.remove('hidden');$('pin').value='';$('loginTitle').textContent='PIN eingeben';$('loginMsg').textContent='App gesperrt.'};
+function unlock(){let p=$('pin').value;if(!data.pinHash){if(!/^\d{4,12}$/.test(p)){$('loginMsg').textContent='Lege einen PIN mit 4 bis 12 Ziffern fest.';return}data.pinHash=hash(p);save()}else if(hash(p)!==data.pinHash){$('loginMsg').textContent='Falscher PIN.';return}$('login').classList.add('hidden');$('app').classList.remove('hidden');render()}
+$('loginBtn').onclick=unlock;$('pin').onkeydown=e=>{if(e.key==='Enter')unlock()};
+try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){data=fresh()}
+if(!data.days)data.days={};if(!data.count)data.count=6;
+$('loginTitle').textContent=data.pinHash?'PIN eingeben':'Neuen PIN festlegen';$('loginMsg').textContent=data.pinHash?'Willkommen zurück.':'Beim ersten Start legst du deinen persönlichen PIN fest.';
+</script>
+<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
+</body></html>
